@@ -179,14 +179,13 @@ export function createApp(doc = document) {
 }
 
 function registerServiceWorker() {
-  if (!("serviceWorker" in navigator)) return;
-  window.addEventListener(
-    "load",
-    () => {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
-    },
-    { once: true }
-  );
+  if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+  const register = () => navigator.serviceWorker.register("sw.js").catch(() => {});
+  if (document.readyState === "complete") {
+    register();
+    return;
+  }
+  window.addEventListener("load", register, { once: true });
 }
 
 if (typeof document !== "undefined") {

@@ -83,6 +83,8 @@ manifest.icons.forEach((icon) => {
 
 const sw = await read("sw.js");
 if (!/self\.addEventListener\("fetch"/.test(sw)) fail("sw.js: handler fetch hilang");
+if (!/isSecureContext/.test(mainJs)) fail("js/main.js: registrasi SW harus cek secure context");
+if (!/readyState === "complete"/.test(mainJs)) fail("js/main.js: registrasi SW harus tetap jalan saat load sudah selesai");
 const precache = sw.match(/const PRECACHE = \[([\s\S]*?)\];/);
 if (precache) {
   const listed = Array.from(precache[1].matchAll(/"([^"]+)"/g)).map((match) => match[1]);

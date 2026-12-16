@@ -1,4 +1,4 @@
-const CACHE_NAME = "resumeku-v4";
+const CACHE_NAME = "resumeku-v5";
 const PRECACHE = [
   "/",
   "/index.html",
