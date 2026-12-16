@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Resumeku.cv — Buat CV Profesional Gratis dalam 5 Menit</title>
+<meta name="description" content="Pembuat CV gratis berbahasa Indonesia. Isi form, pilih template, unduh PDF rapi siap kirim ke rekruter. Tanpa daftar, tanpa watermark, tanpa biaya." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Resumeku.cv — Buat CV Profesional Gratis" />
+<meta property="og:description" content="Pembuat CV gratis berbahasa Indonesia. Isi form, pilih template, unduh PDF rapi siap kirim ke rekruter. Tanpa daftar, tanpa watermark." />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">CV</span>
+    <span class="brand-text">resumeku<span>.cv</span></span>
+  </a>
+  <nav class="nav-links" aria-label="Navigasi utama">
+    <a href="#cara-kerja">Cara kerja</a>
+    <a href="#template">Template</a>
+    <a href="#faq">FAQ</a>
+    <a class="nav-cta" href="#builder">Buat CV</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Gratis, tanpa daftar, tanpa watermark</p>
+      <h1>CV rapi dalam <em>5 menit</em>, langsung siap kirim.</h1>
+      <p class="lede">
+        Isi datamu, pilih template, unduh PDF. Semua di browser kamu sendiri:
+        tidak ada data yang dikirim ke server, tidak ada akun yang harus dibuat.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#builder">Mulai buat CV</a>
+        <a class="btn btn-ghost" href="#template">Lihat template</a>
+      </div>
+      <ul class="hero-facts">
+        <li><strong>0</strong> biaya</li>
+        <li><strong>3</strong> template</li>
+        <li><strong>PDF</strong> siap kirim</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="paper">
+        <div class="paper-head">
+          <span class="line lg"></span>
+          <span class="line sm"></span>
+        </div>
+        <div class="paper-body">
+          <span class="line"></span><span class="line"></span><span class="line short"></span>
+          <span class="line"></span><span class="line short"></span>
+        </div>
+      </div>
+      <div class="paper paper-back"></div>
+    </div>
+  </section>
+
+  <section id="cara-kerja" class="section">
+    <h2>Cara kerjanya</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-num">1</span>
+        <h3>Isi data</h3>
+        <p>Nama, kontak, ringkasan, pengalaman, pendidikan, dan skill. Ada contoh isian kalau bingung mulai dari mana.</p>
+      </li>
+      <li>
+        <span class="step-num">2</span>
+        <h3>Pilih template</h3>
+        <p>Tiga gaya siap pakai: klasik ATS-friendly, modern dua kolom, dan minimalis. Pratinjau berubah langsung.</p>
+      </li>
+      <li>
+        <span class="step-num">3</span>
+        <h3>Unduh PDF</h3>
+        <p>Hasilnya satu halaman A4 bersih, tanpa watermark dan tanpa iklan. Bisa juga disimpan sebagai HTML.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="builder" class="section builder-section">
+    <div class="section-head">
+      <h2>Buat CV-mu</h2>
+      <p class="section-note">Data hanya tersimpan di browser ini. Muat ulang halaman, isinya masih ada.</p>
+    </div>
+
+    <div class="builder">
+      <form id="cv-form" class="panel form-panel" autocomplete="off">
+        <fieldset>
+          <legend>Data diri</legend>
+          <label>Nama lengkap
+            <input name="name" type="text" placeholder="Rifqi Ahmad" />
+          </label>
+          <label>Jabatan / posisi yang dilamar
+            <input name="role" type="text" placeholder="Frontend Developer" />
+          </label>
+          <div class="grid-2">
+            <label>Email
+              <input name="email" type="email" placeholder="nama@email.com" />
+            </label>
+            <label>Telepon
+              <input name="phone" type="tel" placeholder="+62 812 3456 7890" />
+            </label>
+          </div>
+          <div class="grid-2">
+            <label>Kota
+              <input name="city" type="text" placeholder="Jakarta" />
+            </label>
+            <label>LinkedIn / portofolio
+              <input name="link" type="text" placeholder="linkedin.com/in/nama" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ringkasan</legend>
+          <label class="sr-only" for="summary">Ringkasan profil</label>
+          <textarea id="summary" name="summary" rows="4" placeholder="Contoh: Frontend developer dengan 4 tahun pengalaman membangun aplikasi web berbasis React. Fokus pada performa dan aksesibilitas."></textarea>
+          <p class="hint">2 sampai 4 kalimat. Sebut pengalaman, keahlian utama, dan hasil yang pernah kamu capai.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pengalaman kerja</legend>
+          <div id="exp-list" class="repeat-list"></div>
+          <button type="button" class="btn btn-small" data-add="exp">+ Tambah pengalaman</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pendidikan</legend>
+          <div id="edu-list" class="repeat-list"></div>
+          <button type="button" class="btn btn-small" data-add="edu">+ Tambah pendidikan</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Keahlian</legend>
+          <label>Pisahkan dengan koma
+            <input name="skills" type="text" placeholder="JavaScript, React, Figma, SQL" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tampilan</legend>
+          <div class="templates" role="radiogroup" aria-label="Pilih template">
+            <label class="template-option">
+              <input type="radio" name="template" value="klasik" checked />
+              <span class="template-card"><span class="tc-prev tc-klasik"></span>Klasik</span>
+            </label>
+            <label class="template-option">
+              <input type="radio" name="template" value="modern" />
+              <span class="template-card"><span class="tc-prev tc-modern"></span>Modern</span>
+            </label>
+            <label class="template-option">
+              <input type="radio" name="template" value="minimalis" />
+              <span class="template-card"><span class="tc-prev tc-minimalis"></span>Minimalis</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" id="btn-pdf" class="btn btn-primary">Unduh PDF</button>
+          <button type="button" id="btn-html" class="btn btn-ghost">Simpan HTML</button>
+          <button type="button" id="btn-contoh" class="btn btn-quiet">Isi contoh</button>
+          <button type="button" id="btn-reset" class="btn btn-quiet">Kosongkan</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="panel preview-panel">
+        <div class="preview-toolbar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="preview-label">Pratinjau A4</span>
+        </div>
+        <div class="preview-scroll">
+          <div id="cv-preview" class="cv-preview" aria-label="Pratinjau CV"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="template" class="section">
+    <h2>Tiga template, satu tujuan: lolos baca rekruter</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Klasik</h3>
+        <p>Satu kolom, urutan jelas, ramah sistem ATS. Paling aman untuk lamaran lewat portal perusahaan.</p>
+        <p class="tag">Direkomendasikan</p>
+      </article>
+      <article class="card">
+        <h3>Modern</h3>
+        <p>Header berwarna dan sidebar skill. Cocok untuk peran kreatif, produk, dan teknologi.</p>
+      </article>
+      <article class="card">
+        <h3>Minimalis</h3>
+        <p>Tanpa warna, tipografi tenang. Pas untuk industri konservatif: hukum, keuangan, akademik.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <h2>Pertanyaan yang sering muncul</h2>
+    <details>
+      <summary>Apakah benar-benar gratis?</summary>
+      <p>Ya. Semua fitur, termasuk unduh PDF, gratis dan tanpa watermark. Tidak ada akun, langganan, atau batas jumlah CV.</p>
+    </details>
+    <details>
+      <summary>Apakah data saya dikirim ke server?</summary>
+      <p>Tidak. Semua diproses di browser kamu. Data disimpan di penyimpanan lokal browser, jadi hanya kamu yang bisa membukanya.</p>
+    </details>
+    <details>
+      <summary>Apakah CV-nya lolos ATS?</summary>
+      <p>Template Klasik dibuat satu kolom, tanpa tabel dan tanpa grafik, supaya mudah dibaca sistem ATS. Tetap gunakan kata kunci dari iklan lowongan.</p>
+    </details>
+    <details>
+      <summary>Bisa diedit lagi nanti?</summary>
+      <p>Bisa. Selama penyimpanan browser tidak dihapus, isianmu muncul lagi saat halaman dibuka. Simpan juga file HTML kalau ingin arsip permanen.</p>
+    </details>
+    <details>
+      <summary>Bisa untuk bahasa Inggris?</summary>
+      <p>Bisa. Semua kolom diisi bebas, termasuk judul bagian di CV. Tidak ada paksaan bahasa.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p><strong>resumeku.cv</strong> — pembuat CV gratis. Dibuat untuk pencari kerja di Indonesia.</p>
+  <p class="muted">Tanpa akun, tanpa iklan, tanpa pelacakan.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
