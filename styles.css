@@ -329,13 +329,24 @@ details p { margin: .7rem 0 0; color: var(--ink-soft); font-size: .93rem; }
 }
 
 @media print {
+  @page { size: A4; margin: 12mm 13mm; }
+  html, body { background: #fff !important; }
   body > *:not(main) { display: none !important; }
   .site-nav, .site-foot, .hero, .section#cara-kerja,
   .section#template, .section#faq { display: none !important; }
-  .builder-section .section-head, .form-panel, .preview-toolbar { display: none !important; }
-  main { max-width: none; padding: 0; }
+  .builder-section .section-head, .form-panel, .preview-toolbar, .status { display: none !important; }
+  main { max-width: none; padding: 0; margin: 0; }
+  .section { padding: 0; border: 0; }
   .builder { display: block; }
-  .preview-panel { border: 0; box-shadow: none; }
+  .preview-panel { border: 0; box-shadow: none; border-radius: 0; }
   .preview-scroll { max-height: none; overflow: visible; padding: 0; background: #fff; }
-  .cv-preview { box-shadow: none; max-width: none; width: auto; min-height: 0; }
+  .cv-preview {
+    box-shadow: none; max-width: none; width: 100%;
+    min-height: 0; margin: 0; padding: 0;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  .cv-preview.tpl-modern .m-head { padding: 14px 0 !important; }
+  .cv-preview.tpl-modern .m-body { padding: 12px 0 0 !important; }
+  .cv-preview.tpl-minimalis { padding: 0 !important; }
+  .cv-preview h4, .cv-entry, .cv-skills { break-inside: avoid; }
 }

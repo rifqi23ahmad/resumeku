@@ -147,16 +147,24 @@
 
     var hasAny = d.name || d.role || d.email || d.phone || d.city || d.link || d.summary || skills.length || d.exp.length || d.edu.length;
 
-    var inner =
-      '<div class="cv-head">' +
+    var headHTML =
       '<p class="cv-name">' + (d.name ? esc(d.name) : '<span class="cv-placeholder">Nama Kamu</span>') + "</p>" +
       '<p class="cv-role">' + (d.role ? esc(d.role) : '<span class="cv-placeholder">Posisi yang dilamar</span>') + "</p>" +
-      contactHTML(d) +
-      "</div>" +
+      contactHTML(d);
+
+    var mainHTML =
       (d.summary ? sectionHTML("Ringkasan", '<p style="margin:0">' + esc(d.summary).replace(/\n/g, "<br>") + "</p>") : "") +
-      sectionHTML("Pengalaman Kerja", d.exp.map(function (e) { return entryBlock(e, true); }).join("")) +
+      sectionHTML("Pengalaman Kerja", d.exp.map(function (e) { return entryBlock(e, true); }).join("") ) +
       sectionHTML("Pendidikan", d.edu.map(function (e) { return entryBlock(e, false); }).join("")) +
       sectionHTML("Keahlian", skillsHTML);
+
+    var inner;
+    if (d.template === "modern") {
+      inner = '<div class="m-head"><div class="cv-head">' + headHTML + "</div></div>" +
+              '<div class="m-body">' + mainHTML + "</div>";
+    } else {
+      inner = '<div class="cv-head">' + headHTML + "</div>" + mainHTML;
+    }
 
     if (!hasAny) {
       inner +=
