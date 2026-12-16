@@ -97,7 +97,7 @@
       link: fd.get("link") || "",
       summary: (fd.get("summary") || "").trim(),
       skills: fd.get("skills") || "",
-      template: (form.querySelector('input[name=template]:checked') || {}).value || "klasik",
+      template: (form.querySelector('input[name=template]:checked') || {}).value || "harvard",
       exp: [],
       edu: []
     };
@@ -130,12 +130,33 @@
     return "<h4>" + title + "</h4>" + inner;
   }
 
-  function entryBlock(e, withDesc) {
+  /* urutan kronologis terbalik: yang sedang berjalan paling atas, lalu tanggal selesai terbaru */
+  function sortRecent(list) {
+    return list.slice().sort(function (a, b) {
+      var ae = a.end || "9999-99";
+      var be = b.end || "9999-99";
+      if (ae !== be) return ae < be ? 1 : -1;
+      var as = a.start || "";
+      var bs = b.start || "";
+      if (as !== bs) return as < bs ? 1 : -1;
+      return 0;
+    });
+  }
+
+  function entryBlock(e, withDesc, style) {
     var top =
       '<div class="cv-entry-top"><span class="cv-entry-title">' + esc(e.title || e.org) + "</span>" +
       '<span class="cv-entry-date">' + esc(range(e.start, e.end)) + "</span></div>";
     var sub = e.title && e.org ? '<div class="cv-entry-sub">' + esc(e.org) + "</div>" : "";
-    var body = withDesc && e.desc ? '<div class="cv-entry-body">' + esc(e.desc).replace(/\n/g, "<br>") + "</div>" : "";
+    var body = "";
+    if (withDesc && e.desc) {
+      var lines = e.desc.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+      if (style === "harvard" && lines.length) {
+        body = '<div class="cv-entry-body"><ul>' + lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul></div>";
+      } else {
+        body = '<div class="cv-entry-body">' + esc(e.desc).replace(/\n/g, "<br>") + "</div>";
+      }
+    }
     return '<div class="cv-entry">' + top + sub + body + "</div>";
   }
 
@@ -154,8 +175,8 @@
 
     var mainHTML =
       (d.summary ? sectionHTML("Ringkasan", '<p style="margin:0">' + esc(d.summary).replace(/\n/g, "<br>") + "</p>") : "") +
-      sectionHTML("Pengalaman Kerja", d.exp.map(function (e) { return entryBlock(e, true); }).join("") ) +
-      sectionHTML("Pendidikan", d.edu.map(function (e) { return entryBlock(e, false); }).join("")) +
+      sectionHTML("Pengalaman Kerja", sortRecent(d.exp).map(function (e) { return entryBlock(e, true, d.template); }).join("")) +
+      sectionHTML("Pendidikan", sortRecent(d.edu).map(function (e) { return entryBlock(e, false, d.template); }).join("")) +
       sectionHTML("Keahlian", skillsHTML);
 
     var inner;
@@ -199,7 +220,7 @@
     form.elements.link.value = d.link || "";
     form.elements.summary.value = d.summary || "";
     form.elements.skills.value = d.skills || "";
-    var radio = form.querySelector('input[name=template][value="' + (d.template || "klasik") + '"]');
+    var radio = form.querySelector('input[name=template][value="' + (d.template === "klasik" ? "harvard" : d.template || "harvard") + '"]');
     if (radio) radio.checked = true;
     (d.exp || []).forEach(function (e) { addItem("exp", e, true); });
     (d.edu || []).forEach(function (e) { addItem("edu", e, true); });
@@ -220,10 +241,10 @@
     link: "linkedin.com/in/rifqiahmad",
     summary: "Frontend developer dengan 4 tahun pengalaman membangun aplikasi web berbasis React dan TypeScript. Fokus pada performa, aksesibilitas, dan pengalaman pengguna.",
     skills: "JavaScript, TypeScript, React, Next.js, Figma, Git",
-    template: "klasik",
+    template: "harvard",
     exp: [
-      { title: "Frontend Developer", org: "PT Teknologi Nusantara", start: "2023-02", end: "", desc: "Memimpin rewrite dashboard internal ke React, memangkas waktu muat 60%. Mentor untuk 3 developer junior." },
-      { title: "Web Developer", org: "Studio Kreatif Cendekia", start: "2021-07", end: "2023-01", desc: "Membangun 12 situs klien dengan skor Lighthouse rata-rata 95." }
+      { title: "Frontend Developer", org: "PT Teknologi Nusantara", start: "2023-02", end: "", desc: "Memimpin rewrite dashboard internal ke React, memangkas waktu muat 60%.\nMentor untuk 3 developer junior, dua di antaranya naik jadi mid-level." },
+      { title: "Web Developer", org: "Studio Kreatif Cendekia", start: "2021-07", end: "2023-01", desc: "Membangun 12 situs klien dengan skor Lighthouse rata-rata 95.\nMenyusun komponen bersama yang memotong waktu pengerjaan proyek baru sekitar 30%." }
     ],
     edu: [
       { title: "S1 Teknik Informatika", org: "Universitas Indonesia", start: "2017-08", end: "2021-06" }
