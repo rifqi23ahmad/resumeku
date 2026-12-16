@@ -253,6 +253,8 @@
     form.reset();
     expList.innerHTML = "";
     eduList.innerHTML = "";
+    addItem("exp", null, true);
+    addItem("edu", null, true);
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
     render(collect());
     setStatus("Form dikosongkan.");
