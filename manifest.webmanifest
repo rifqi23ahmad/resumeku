@@ -1,0 +1,39 @@
+{
+  "name": "resumeku.cv — Pembuat CV Gratis",
+  "short_name": "resumeku.cv",
+  "description": "Buat CV rapi dalam 5 menit, unduh PDF tanpa watermark. Semua diproses di browser.",
+  "lang": "id",
+  "start_url": "/?utm_source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbfaf7",
+  "theme_color": "#1f5f4a",
+  "categories": ["productivity", "business"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Buat CV",
+      "url": "/#builder",
+      "description": "Langsung ke form pengisian CV"
+    }
+  ]
+}

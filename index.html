@@ -2,11 +2,19 @@
 <html lang="id">
 <head>
 <meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Resumeku.cv — Buat CV Profesional Gratis dalam 5 Menit</title>
-<meta name="description" content="Pembuat CV gratis berbahasa Indonesia. Isi form, pilih template, unduh PDF rapi siap kirim ke rekruter. Tanpa daftar, tanpa watermark, tanpa biaya." />
+<meta name="description" content="Pembuat CV gratis berbahasa Indonesia. Isi form, pilih template Harvard atau modern, unduh PDF siap kirim ke rekruter. Tanpa daftar, tanpa watermark." />
 <meta name="theme-color" content="#1f5f4a" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="resumeku.cv" />
 <link rel="canonical" href="https://resumeku.cv/" />
+<link rel="alternate" hreflang="id" href="https://resumeku.cv/" />
+<link rel="alternate" hreflang="x-default" href="https://resumeku.cv/" />
+
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="resumeku.cv" />
 <meta property="og:url" content="https://resumeku.cv/" />
@@ -15,15 +23,92 @@
 <meta property="og:image" content="https://resumeku.cv/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Pratinjau CV rapi buatan resumeku.cv dengan tiga pilihan template." />
 <meta property="og:locale" content="id_ID" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Resumeku.cv — Buat CV Profesional Gratis" />
 <meta name="twitter:description" content="Pembuat CV gratis berbahasa Indonesia. Unduh PDF rapi, tanpa daftar dan tanpa watermark." />
 <meta name="twitter:image" content="https://resumeku.cv/assets/og-image.png" />
+
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/icon-192.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="preload" href="styles.css" as="style" />
 <link rel="stylesheet" href="styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://resumeku.cv/#app",
+      "name": "resumeku.cv",
+      "url": "https://resumeku.cv/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any modern browser",
+      "inLanguage": "id",
+      "description": "Pembuat CV gratis di browser. Isi form, pilih template, unduh PDF A4 siap kirim.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" },
+      "featureList": [
+        "Tiga template CV: Harvard, Modern, Minimalis",
+        "Pratinjau A4 langsung",
+        "Unduh PDF tanpa watermark",
+        "Data disimpan di browser, tidak dikirim ke server"
+      ],
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://resumeku.cv/#website",
+      "url": "https://resumeku.cv/",
+      "name": "resumeku.cv",
+      "inLanguage": "id",
+      "publisher": { "@id": "https://resumeku.cv/#app" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://resumeku.cv/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Apakah resumeku.cv benar-benar gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ya. Semua fitur termasuk unduh PDF gratis dan tanpa watermark. Tidak ada akun, langganan, atau batas jumlah CV."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah data CV saya dikirim ke server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak. Semua diproses di browser. Data disimpan di penyimpanan lokal browser sehingga hanya kamu yang bisa membukanya."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah CV dari resumeku.cv lolos ATS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Template Harvard satu kolom, huruf serif, tanpa tabel dan grafik, serta urutan terbaru di atas sehingga mudah dibaca sistem ATS. Tetap gunakan kata kunci dari iklan lowongan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bisakah CV diedit lagi nanti?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bisa. Selama penyimpanan browser belum dihapus, isian muncul lagi saat halaman dibuka. Simpan juga berkas HTML sebagai arsip permanen."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
+<a class="skip-link" href="#builder">Langsung ke form CV</a>
 
 <header class="site-nav">
   <a class="brand" href="#top">
@@ -40,10 +125,10 @@
 
 <main id="top">
 
-  <section class="hero">
+  <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow">Gratis, tanpa daftar, tanpa watermark</p>
-      <h1>CV rapi dalam <em>5 menit</em>, langsung siap kirim.</h1>
+      <h1 id="hero-title">CV rapi dalam <em>5 menit</em>, langsung siap kirim.</h1>
       <p class="lede">
         Isi datamu, pilih template, unduh PDF. Semua di browser kamu sendiri:
         tidak ada data yang dikirim ke server, tidak ada akun yang harus dibuat.
@@ -73,54 +158,54 @@
     </div>
   </section>
 
-  <section id="cara-kerja" class="section">
-    <h2>Cara kerjanya</h2>
+  <section id="cara-kerja" class="section" aria-labelledby="cara-kerja-title">
+    <h2 id="cara-kerja-title">Cara kerjanya</h2>
     <ol class="steps">
       <li>
-        <span class="step-num">1</span>
+        <span class="step-num" aria-hidden="true">1</span>
         <h3>Isi data</h3>
         <p>Nama, kontak, ringkasan, pengalaman, pendidikan, dan skill. Ada contoh isian kalau bingung mulai dari mana.</p>
       </li>
       <li>
-        <span class="step-num">2</span>
+        <span class="step-num" aria-hidden="true">2</span>
         <h3>Pilih template</h3>
         <p>Tiga gaya siap pakai: Harvard yang rapi dan ramah ATS, modern dengan header berwarna, dan minimalis. Pratinjau berubah langsung.</p>
       </li>
       <li>
-        <span class="step-num">3</span>
+        <span class="step-num" aria-hidden="true">3</span>
         <h3>Unduh PDF</h3>
         <p>Hasilnya satu halaman A4 bersih, tanpa watermark dan tanpa iklan. Bisa juga disimpan sebagai HTML.</p>
       </li>
     </ol>
   </section>
 
-  <section id="builder" class="section builder-section">
+  <section id="builder" class="section builder-section" aria-labelledby="builder-title">
     <div class="section-head">
-      <h2>Buat CV-mu</h2>
+      <h2 id="builder-title">Buat CV-mu</h2>
       <p class="section-note">Data hanya tersimpan di browser ini. Muat ulang halaman, isinya masih ada.</p>
     </div>
 
     <div class="builder">
-      <form id="cv-form" class="panel form-panel" autocomplete="off">
+      <form id="cv-form" class="panel form-panel" autocomplete="off" novalidate>
         <fieldset>
           <legend>Data diri</legend>
           <label>Nama lengkap
-            <input name="name" type="text" placeholder="Rifqi Ahmad" />
+            <input name="name" type="text" placeholder="Rifqi Ahmad" autocomplete="name" />
           </label>
           <label>Jabatan / posisi yang dilamar
             <input name="role" type="text" placeholder="Frontend Developer" />
           </label>
           <div class="grid-2">
             <label>Email
-              <input name="email" type="email" placeholder="nama@email.com" />
+              <input name="email" type="email" placeholder="nama@email.com" autocomplete="email" inputmode="email" />
             </label>
             <label>Telepon
-              <input name="phone" type="tel" placeholder="+62 812 3456 7890" />
+              <input name="phone" type="tel" placeholder="+62 812 3456 7890" autocomplete="tel" inputmode="tel" />
             </label>
           </div>
           <div class="grid-2">
             <label>Kota
-              <input name="city" type="text" placeholder="Jakarta" />
+              <input name="city" type="text" placeholder="Jakarta" autocomplete="address-level2" />
             </label>
             <label>LinkedIn / portofolio
               <input name="link" type="text" placeholder="linkedin.com/in/nama" />
@@ -130,8 +215,8 @@
 
         <fieldset>
           <legend>Ringkasan</legend>
-          <label class="sr-only" for="summary">Ringkasan profil</label>
-          <textarea id="summary" name="summary" rows="4" placeholder="Contoh: Frontend developer dengan 4 tahun pengalaman membangun aplikasi web berbasis React. Fokus pada performa dan aksesibilitas."></textarea>
+          <label for="summary">Ringkasan profil</label>
+          <textarea id="summary" name="summary" rows="4" maxlength="600" placeholder="Contoh: Frontend developer dengan 4 tahun pengalaman membangun aplikasi web berbasis React. Fokus pada performa dan aksesibilitas."></textarea>
           <p class="hint">2 sampai 4 kalimat. Sebut pengalaman, keahlian utama, dan hasil yang pernah kamu capai.</p>
         </fieldset>
 
@@ -159,15 +244,15 @@
           <div class="templates" role="radiogroup" aria-label="Pilih template">
             <label class="template-option">
               <input type="radio" name="template" value="harvard" checked />
-              <span class="template-card"><span class="tc-prev tc-harvard"></span>Harvard</span>
+              <span class="template-card"><span class="tc-prev tc-harvard" aria-hidden="true"></span>Harvard</span>
             </label>
             <label class="template-option">
               <input type="radio" name="template" value="modern" />
-              <span class="template-card"><span class="tc-prev tc-modern"></span>Modern</span>
+              <span class="template-card"><span class="tc-prev tc-modern" aria-hidden="true"></span>Modern</span>
             </label>
             <label class="template-option">
               <input type="radio" name="template" value="minimalis" />
-              <span class="template-card"><span class="tc-prev tc-minimalis"></span>Minimalis</span>
+              <span class="template-card"><span class="tc-prev tc-minimalis" aria-hidden="true"></span>Minimalis</span>
             </label>
           </div>
         </fieldset>
@@ -183,18 +268,18 @@
 
       <div class="panel preview-panel">
         <div class="preview-toolbar">
-          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>
           <span class="preview-label">Pratinjau A4</span>
         </div>
         <div class="preview-scroll">
-          <div id="cv-preview" class="cv-preview" aria-label="Pratinjau CV"></div>
+          <div id="cv-preview" class="cv-preview tpl-harvard" role="img" aria-label="Pratinjau CV kamu"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="template" class="section">
-    <h2>Tiga template, satu tujuan: lolos baca rekruter</h2>
+  <section id="template" class="section" aria-labelledby="template-title">
+    <h2 id="template-title">Tiga template, satu tujuan: lolos baca rekruter</h2>
     <div class="cards">
       <article class="card">
         <h3>Harvard</h3>
@@ -212,15 +297,15 @@
     </div>
   </section>
 
-  <section id="faq" class="section">
-    <h2>Pertanyaan yang sering muncul</h2>
+  <section id="faq" class="section" aria-labelledby="faq-title">
+    <h2 id="faq-title">Pertanyaan yang sering muncul</h2>
     <details>
       <summary>Apakah benar-benar gratis?</summary>
       <p>Ya. Semua fitur, termasuk unduh PDF, gratis dan tanpa watermark. Tidak ada akun, langganan, atau batas jumlah CV.</p>
     </details>
     <details>
       <summary>Apakah data saya dikirim ke server?</summary>
-      <p>Tidak. Semua diproses di browser kamu. Data disimpan di penyimpanan lokal browser, jadi hanya kamu yang bisa membukanya.</p>
+      <p>Tidak. Semua diproses di browser kamu. Data disimpan di penyimpanan lokal browser, jadi hanya kamu yang bisa membukanya. Detailnya ada di <a href="privasi.html">halaman privasi</a>.</p>
     </details>
     <details>
       <summary>Apakah CV-nya lolos ATS?</summary>
@@ -242,14 +327,18 @@
       <summary>Bisa untuk bahasa Inggris?</summary>
       <p>Bisa. Semua kolom diisi bebas. Mau judul bagian dalam bahasa Inggris juga tidak masalah.</p>
     </details>
+    <details>
+      <summary>Apakah bisa dipakai offline?</summary>
+      <p>Bisa. Setelah halaman terbuka sekali, versi offline tersimpan di browser, jadi kamu tetap bisa mengisi dan mencetak PDF tanpa koneksi.</p>
+    </details>
   </section>
 </main>
 
 <footer class="site-foot">
   <p><strong>resumeku.cv</strong> — pembuat CV gratis. Dibuat untuk pencari kerja di Indonesia.</p>
-  <p class="muted">Tanpa akun, tanpa iklan, tanpa pelacakan.</p>
+  <p class="muted"><a href="privasi.html">Privasi</a> · Tanpa akun, tanpa iklan, tanpa pelacakan.</p>
 </footer>
 
-<script src="app.js"></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
